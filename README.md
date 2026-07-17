@@ -10,6 +10,7 @@ Each task is contained in its own directory (e.g., `task1`, `task2`, etc.) and i
 |---|---|---|---|
 | [task1](file:///f:/Web%20Development%20Using%20HTML,%20CSS%20and%20Javascript/task1) | **Basics of Web Development:** Build a responsive developer profile with headings, paragraphs, images, links, and a button triggering a JS alert. | HTML5, CSS3, JavaScript | Completed |
 | [task2](file:///f:/Web%20Development%20Using%20HTML,%20CSS%20and%20Javascript/task2) | **Intermediate Web Development:** Workspace Dashboard with a Flexbox navbar, CSS Grid layout, dynamic To-Do list, and validated contact form. | HTML5, CSS3, JavaScript | Completed |
+| [task3](file:///f:/Web%20Development%20Using%20HTML,%20CSS%20and%20Javascript/task3) | **Advanced Styling and JavaScript:** Interactive Dev Hub with responsive media queries, a frontend trivia quiz, and live weather/quote API fetching. | HTML5, CSS3, JavaScript | Completed |
 
 ## How to Run the Tasks Locally
 

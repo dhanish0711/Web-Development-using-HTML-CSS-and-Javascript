@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dhanish - Advanced Web Development. Task 3: Interactive Web Dev Quiz and live weather/joke API integration.">
+    <title>Dhanish | Interactive Dev Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <a href="#" class="logo">Dhanish<span>.dev</span></a>
+                <span class="version-tag">Dev Hub v3.0</span>
+            </div>
+            <nav class="header-nav">
+                <a href="../task1/index.html" class="nav-item">Task 1</a>
+                <a href="../task2/index.html" class="nav-item">Task 2</a>
+                <a href="#quiz-container" class="nav-item">Quiz Portal</a>
+                <a href="#api-container" class="nav-item">Live APIs</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Grid Dashboard (Responsive Layout via Media Queries) -->
+    <main class="hub-container">
+        <!-- Section Title -->
+        <header class="hub-header">
+            <span class="badge">Advanced JavaScript & CSS</span>
+            <h1>Interactive Dev Hub</h1>
+            <p>Test your frontend knowledge and check real-time meteorological metrics via live asynchronous API fetches.</p>
+        </header>
+
+        <div class="hub-grid">
+            <!-- Widget 1: Interactive Web Dev Quiz -->
+            <section class="card quiz-card" id="quiz-container">
+                <div class="card-header">
+                    <div class="card-title-wrapper">
+                        <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h3>Frontend Trivia Challenge</h3>
+                    </div>
+                    <span class="quiz-badge" id="quizProgressTag">Question 1/5</span>
+                </div>
+
+                <!-- Quiz Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar" style="width: 20%;"></div>
+                </div>
+
+                <!-- Quiz Active State -->
+                <div id="quizActiveBody" class="quiz-body">
+                    <h4 class="question-text" id="questionText">Loading question...</h4>
+                    <div class="options-grid" id="optionsGrid">
+                        <!-- Dynamic buttons rendered by JS -->
+                    </div>
+                    <div class="quiz-footer">
+                        <div class="score-display">
+                            <i class="fas fa-star"></i> Score: <span id="currentScore">0</span>
+                        </div>
+                        <button id="nextBtn" class="btn btn-primary" disabled>
+                            Next Question <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Completion State (Hidden by default) -->
+                <div id="quizResultBody" class="quiz-result-body" style="display: none;">
+                    <div class="result-icon-wrapper">
+                        <i class="fas fa-trophy trophy-icon"></i>
+                    </div>
+                    <h4>Quiz Completed!</h4>
+                    <p class="result-summary">You scored <strong id="finalScoreText">0</strong> out of <strong id="totalQuestionsText">5</strong>.</p>
+                    <p class="feedback-text" id="resultFeedback">Great effort! Keep practicing to master frontend development.</p>
+                    <button id="restartBtn" class="btn btn-primary">
+                        <i class="fas fa-rotate-left"></i> Try Again
+                    </button>
+                </div>
+            </section>
+
+            <!-- Column Wrapper for Right Widgets -->
+            <div class="grid-column-right">
+                <!-- Widget 2: Live Weather Station (API) -->
+                <section class="card weather-card" id="api-container">
+                    <div class="card-header">
+                        <div class="card-title-wrapper">
+                            <div class="card-icon"><i class="fas fa-cloud-sun-rain"></i></div>
+                            <h3>Live Meteorological Feed</h3>
+                        </div>
+                        <span class="api-tag">Open-Meteo API</span>
+                    </div>
+                    <p class="card-description">Asynchronously fetch temperature and weather metrics for preset cities around the globe.</p>
+
+                    <!-- City Selector Buttons (Flexbox layout) -->
+                    <div class="city-selector">
+                        <button class="city-btn active" data-city="Bangalore" data-lat="12.9716" data-lon="77.5946">Bangalore</button>
+                        <button class="city-btn" data-city="London" data-lat="51.5074" data-lon="-0.1278">London</button>
+                        <button class="city-btn" data-city="New York" data-lat="40.7128" data-lon="-74.0060">New York</button>
+                        <button class="city-btn" data-city="Tokyo" data-lat="35.6762" data-lon="139.6503">Tokyo</button>
+                    </div>
+
+                    <!-- Weather Feed Content -->
+                    <div class="weather-feed-wrapper">
+                        <!-- Loading State -->
+                        <div id="weatherLoading" class="feed-status" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Fetching local forecasts...</p>
+                        </div>
+
+                        <!-- Error State -->
+                        <div id="weatherError" class="feed-status error-state" style="display: none;">
+                            <i class="fas fa-circle-exclamation error-icon"></i>
+                            <p>Failed to retrieve meteorological feed. Please try again.</p>
+                        </div>
+
+                        <!-- Data Display Panel -->
+                        <div id="weatherPanel" class="weather-panel">
+                            <div class="weather-header">
+                                <h4 id="cityName">Bangalore</h4>
+                                <span class="weather-coords" id="cityCoords">12.97°N, 77.59°E</span>
+                            </div>
+                            <div class="weather-main">
+                                <div class="weather-condition-icon" id="weatherIcon">
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <div class="weather-temp">
+                                    <span id="tempVal">--</span><span class="temp-unit">°C</span>
+                                </div>
+                            </div>
+                            <div class="weather-details-grid">
+                                <div class="weather-detail-item">
+                                    <span class="detail-label"><i class="fas fa-droplet"></i> Humidity</span>
+                                    <span class="detail-value" id="humidityVal">--%</span>
+                                </div>
+                                <div class="weather-detail-item">
+                                    <span class="detail-label"><i class="fas fa-wind"></i> Wind Speed</span>
+                                    <span class="detail-value" id="windVal">-- km/h</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Widget 3: Live Quotes Generator (API) -->
+                <section class="card quotes-card">
+                    <div class="card-header">
+                        <div class="card-title-wrapper">
+                            <div class="card-icon"><i class="fas fa-quote-left"></i></div>
+                            <h3>Daily Dev Advice</h3>
+                        </div>
+                        <span class="api-tag">SlipAdvice API</span>
+                    </div>
+                    
+                    <div class="quote-box">
+                        <p class="quote-text" id="quoteText">"Click the button below to fetch a piece of programming wisdom."</p>
+                        <div class="quote-divider"></div>
+                        <button id="fetchQuoteBtn" class="btn btn-secondary btn-small">
+                            <i class="fas fa-arrows-rotate"></i> Fetch Wisdom
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Dhanish. All rights reserved. | Web Development Internship Task 3</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
