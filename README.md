@@ -8,7 +8,7 @@ Each task is contained in its own directory (e.g., `task1`, `task2`, etc.) and i
 
 | Folder | Task Description | Technologies Used | Status |
 |---|---|---|---|
-| (Pending) | *Awaiting the first task...* | | |
+| [task1](file:///f:/Web%20Development%20Using%20HTML,%20CSS%20and%20Javascript/task1) | **Basics of Web Development:** Build a responsive developer profile with headings, paragraphs, images, links, and a button triggering a JS alert. | HTML5, CSS3, JavaScript | Completed |
 
 ## How to Run the Tasks Locally
 

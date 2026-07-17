@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dhanish - Web Developer Portfolio. Task 1: Basics of Web Development showcasing HTML, CSS, and JS.">
+    <title>Dhanish | Web Developer Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Dhanish<span>.dev</span></a>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="https://github.com/dhanish0711" target="_blank" class="nav-social-link">GitHub Profile</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="about">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="badge">Web Development Intern</span>
+                    <h1>Hi, I'm Dhanish</h1>
+                    <h2>Building Modern & Interactive Web Experiences</h2>
+                    <p>
+                        Welcome to my portfolio! This is Task 1 of my Web Development internship. 
+                        I am learning to craft responsive, visually stunning, and highly functional websites 
+                        using foundational frontend technologies.
+                    </p>
+                    <p class="hero-subtext">
+                        Explore the sections below to see how I've combined HTML structure, CSS styling, 
+                        and JavaScript interactions.
+                    </p>
+                    <div class="hero-actions">
+                        <button id="alertBtn" class="btn btn-primary">Say Hello! 👋</button>
+                        <a href="https://github.com/dhanish0711/Web-Development-using-HTML-CSS-and-Javascript" target="_blank" class="btn btn-secondary">
+                            View Repo
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <div class="image-wrapper">
+                        <!-- Custom Generated Developer Illustration -->
+                        <img src="assets/developer_avatar.png" alt="Developer working on coding projects illustration" class="hero-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills-section" id="skills">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="badge">Core Technologies</span>
+                    <h2>Skills & Tools</h2>
+                    <p>The core building blocks of frontend web development used in this task.</p>
+                </div>
+                <div class="skills-grid">
+                    <!-- HTML Card -->
+                    <div class="skill-card">
+                        <div class="skill-icon html-icon">&lt;/&gt;</div>
+                        <h3>HTML5</h3>
+                        <p>Providing the semantic structure, content layout, headings, paragraphs, and media elements for modern web pages.</p>
+                    </div>
+                    <!-- CSS Card -->
+                    <div class="skill-card">
+                        <div class="skill-icon css-icon">#</div>
+                        <h3>CSS3</h3>
+                        <p>Bringing designs to life with gorgeous layouts, responsive design, custom fonts, transitions, and eye-catching color palettes.</p>
+                    </div>
+                    <!-- JS Card -->
+                    <div class="skill-card">
+                        <div class="skill-icon js-icon">{}</div>
+                        <h3>JavaScript</h3>
+                        <p>Adding dynamic behavior and interactive user experiences, such as handling clicks, animations, and alert notifications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Dhanish. All rights reserved. | Web Development Internship Task 1</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
