@@ -295,6 +295,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         ];
 
+        // Select category radios
+        const categoryRadios = document.querySelectorAll('input[name="category"]');
+
         // Initial catalog load
         priceVal.textContent = `$${priceRange.value}`;
         renderProducts();
@@ -308,7 +311,6 @@ document.addEventListener('DOMContentLoaded', () => {
         productSort.addEventListener('change', renderProducts);
 
         // Bind radio button inputs
-        const categoryRadios = document.querySelectorAll('input[name="category"]');
         categoryRadios.forEach(radio => {
             radio.addEventListener('change', renderProducts);
         });
