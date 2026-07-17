@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dhanish - Intermediate Web Development. Task 2: Contact form with JS validation and dynamic To-Do list layout.">
+    <title>Dhanish | Workspace Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header (Flexbox Layout) -->
+    <header class="dashboard-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <a href="#" class="logo">Dhanish<span>.dev</span></a>
+                <span class="version-tag">Workspace v2.0</span>
+            </div>
+            <nav class="header-nav">
+                <a href="../task1/index.html" class="nav-item">Task 1</a>
+                <a href="#todo-section" class="nav-item">Task Manager</a>
+                <a href="#contact-section" class="nav-item">Contact Hub</a>
+                <a href="https://github.com/dhanish0711" target="_blank" class="nav-btn">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Workspace Dashboard (CSS Grid Layout) -->
+    <main class="dashboard-grid">
+        <!-- Sidebar Widget: Stats & Intern Info -->
+        <aside class="grid-card info-card">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-user-tie"></i></div>
+                <h3>Intern Profile</h3>
+            </div>
+            <div class="profile-info">
+                <div class="profile-pic">D</div>
+                <h4>Dhanish</h4>
+                <p class="role-text">Web Development Intern</p>
+                <div class="divider"></div>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span class="stat-num">02</span>
+                        <span class="stat-label">Tasks Active</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">100%</span>
+                        <span class="stat-label">Completion</span>
+                    </div>
+                </div>
+                <div class="timeline-box">
+                    <h5>Task Status Tracker</h5>
+                    <div class="timeline-step completed">
+                        <span class="step-bullet"><i class="fas fa-check"></i></span>
+                        <span class="step-text">Task 1: Basics (HTML/CSS/JS)</span>
+                    </div>
+                    <div class="timeline-step active">
+                        <span class="step-bullet">2</span>
+                        <span class="step-text">Task 2: Intermediate Dashboard</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Widget: Dynamic To-Do List -->
+        <section class="grid-card todo-card" id="todo-section">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-list-check"></i></div>
+                <h3>Dynamic Task Manager</h3>
+            </div>
+            <p class="card-description">Add, check off, and delete tasks dynamically using DOM manipulation.</p>
+            
+            <div class="todo-input-group">
+                <input type="text" id="todoInput" placeholder="Add a new workspace task..." autocomplete="off">
+                <button id="addTodoBtn" class="btn btn-primary-gradient">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
+            
+            <div class="todo-filter-info">
+                <span id="taskCount">0 tasks remaining</span>
+                <button id="clearCompletedBtn" class="btn-text">Clear Completed</button>
+            </div>
+
+            <!-- Scrollable Tasks List -->
+            <ul id="todoList" class="todo-list">
+                <!-- Javascript will render tasks here -->
+            </ul>
+        </section>
+
+        <!-- Main Content Widget: Contact Form & Validation -->
+        <section class="grid-card contact-card" id="contact-section">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-paper-plane"></i></div>
+                <h3>Contact Hub</h3>
+            </div>
+            <p class="card-description">A secure feedback form. Powered by real-time JavaScript email & required field validation.</p>
+
+            <form id="contactForm" class="contact-form" novalidate>
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label for="nameInput">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="nameInput" name="name" placeholder="Enter your full name">
+                    </div>
+                    <span class="error-msg" id="nameError">Name is required.</span>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="emailInput">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="emailInput" name="email" placeholder="example@domain.com">
+                    </div>
+                    <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+                </div>
+
+                <!-- Message Field -->
+                <div class="form-group">
+                    <label for="messageInput">Message Details</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-comment-alt input-icon text-area-icon"></i>
+                        <textarea id="messageInput" name="message" rows="4" placeholder="Type your message details..."></textarea>
+                    </div>
+                    <span class="error-msg" id="messageError">Message is required.</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary-gradient btn-block">
+                    Send Message <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            
+            <!-- Success Toast/Banner -->
+            <div id="formSuccessMessage" class="success-banner">
+                <div class="success-icon"><i class="fas fa-circle-check"></i></div>
+                <div class="success-text">
+                    <h4>Message Sent Successfully!</h4>
+                    <p>Thank you. Your message passed all validation checks.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Dhanish. All rights reserved. | Web Development Internship Task 2</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
