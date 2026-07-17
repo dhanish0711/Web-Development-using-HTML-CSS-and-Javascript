@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dhanish - Notes Workspace. Create, filter, and save notes locally using Web LocalStorage persistence.">
+    <title>Dhanish.dev | Persistent Notes</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="portfolio-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Dhanish<span>.dev</span></a>
+            <button class="mobile-nav-toggle" aria-label="Toggle Navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">About</a>
+                <a href="notes.html" class="nav-link active">Note-Taking App</a>
+                <a href="products.html" class="nav-link">Product Catalog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="task-selector-wrapper">
+                    <select class="task-select" onchange="window.location.href=this.value">
+                        <option value="" disabled>Change Task</option>
+                        <option value="../task1/index.html">Task 1: Basics</option>
+                        <option value="../task2/index.html">Task 2: Intermediate</option>
+                        <option value="../task3/index.html">Task 3: Advanced</option>
+                        <option value="notes.html" selected>Task 4: Full Project</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Notes Hub Content -->
+    <main class="container page-content">
+        <!-- Page Header -->
+        <div class="page-title-section">
+            <span class="badge notes-accent">LocalStorage API</span>
+            <h1>Workspace Notes App</h1>
+            <p>Draft, categorize, and archive your notes. All notes are saved to and retrieved from your browser's local storage.</p>
+        </div>
+
+        <div class="notes-layout">
+            <!-- Sidebar: Create Note Form -->
+            <aside class="card note-creator-card">
+                <div class="card-header">
+                    <div class="card-title-wrapper">
+                        <i class="fas fa-edit card-icon notes-accent"></i>
+                        <h3>Create New Note</h3>
+                    </div>
+                </div>
+
+                <form id="noteForm" class="note-form" novalidate>
+                    <!-- Note Title -->
+                    <div class="form-group">
+                        <label for="noteTitle">Title</label>
+                        <input type="text" id="noteTitle" placeholder="Enter title..." required>
+                        <span class="error-msg" id="noteTitleError">Title is required.</span>
+                    </div>
+
+                    <!-- Category Selector -->
+                    <div class="form-group">
+                        <label for="noteCategory">Category</label>
+                        <select id="noteCategory">
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Study">Study</option>
+                            <option value="Ideas">Ideas</option>
+                        </select>
+                    </div>
+
+                    <!-- Note Content Body -->
+                    <div class="form-group">
+                        <label for="noteContent">Content</label>
+                        <textarea id="noteContent" rows="5" placeholder="Write something..." required></textarea>
+                        <span class="error-msg" id="noteContentError">Note content is required.</span>
+                    </div>
+
+                    <!-- Color Selector -->
+                    <div class="form-group">
+                        <label>Color Code</label>
+                        <div class="color-picker" id="colorPicker">
+                            <button type="button" class="color-dot active" data-color="#3b82f6" style="background-color: #3b82f6;" aria-label="Blue color code"></button>
+                            <button type="button" class="color-dot" data-color="#10b981" style="background-color: #10b981;" aria-label="Green color code"></button>
+                            <button type="button" class="color-dot" data-color="#f59e0b" style="background-color: #f59e0b;" aria-label="Yellow color code"></button>
+                            <button type="button" class="color-dot" data-color="#ef4444" style="background-color: #ef4444;" aria-label="Red color code"></button>
+                            <button type="button" class="color-dot" data-color="#8b5cf6" style="background-color: #8b5cf6;" aria-label="Purple color code"></button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-plus"></i> Save Note
+                    </button>
+                </form>
+            </aside>
+
+            <!-- Main Panel: Notes Grid -->
+            <section class="notes-display-section">
+                <!-- Search & Filters Toolbar -->
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="noteSearch" placeholder="Search notes by title or content...">
+                    </div>
+                    <div class="category-filters" id="categoryFilters">
+                        <button class="filter-tag active" data-filter="All">All</button>
+                        <button class="filter-tag" data-filter="Work">Work</button>
+                        <button class="filter-tag" data-filter="Personal">Personal</button>
+                        <button class="filter-tag" data-filter="Study">Study</button>
+                        <button class="filter-tag" data-filter="Ideas">Ideas</button>
+                    </div>
+                </div>
+
+                <!-- Notes Grid Container -->
+                <div class="notes-grid" id="notesGrid">
+                    <!-- Dynamic Notes rendered by JS -->
+                </div>
+
+                <!-- Empty State Placeholder -->
+                <div class="empty-notes-placeholder" id="emptyPlaceholder">
+                    <i class="fas fa-note-sticky empty-icon"></i>
+                    <h4>No Notes Found</h4>
+                    <p>Create a note in the left panel to populate your workspace dashboard.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; 2026 Dhanish. All rights reserved. | Web Development Internship Task 4</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

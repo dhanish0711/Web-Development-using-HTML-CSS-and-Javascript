@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dhanish - Contact Hub. Secure messaging portal with JS email checking validation and interactive FAQ accordion.">
+    <title>Dhanish.dev | Contact Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="portfolio-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Dhanish<span>.dev</span></a>
+            <button class="mobile-nav-toggle" aria-label="Toggle Navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">About</a>
+                <a href="notes.html" class="nav-link">Note-Taking App</a>
+                <a href="products.html" class="nav-link">Product Catalog</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+                <div class="task-selector-wrapper">
+                    <select class="task-select" onchange="window.location.href=this.value">
+                        <option value="" disabled>Change Task</option>
+                        <option value="../task1/index.html">Task 1: Basics</option>
+                        <option value="../task2/index.html">Task 2: Intermediate</option>
+                        <option value="../task3/index.html">Task 3: Advanced</option>
+                        <option value="contact.html" selected>Task 4: Full Project</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contact Hub Content -->
+    <main class="container page-content">
+        <!-- Page Header -->
+        <div class="page-title-section">
+            <span class="badge contact-accent">Secure Inbox</span>
+            <h1>Get In Touch</h1>
+            <p>Have a question or want to work together? Leave a message below or check the interactive FAQ.</p>
+        </div>
+
+        <div class="contact-layout">
+            <!-- Sidebar: Social Links & Accents -->
+            <aside class="grid-column-left">
+                <!-- Profile details -->
+                <div class="card contact-info-card">
+                    <div class="card-header">
+                        <div class="card-title-wrapper">
+                            <i class="fas fa-address-book card-icon contact-accent"></i>
+                            <h3>Reach Me</h3>
+                        </div>
+                    </div>
+                    
+                    <ul class="contact-channels">
+                        <li>
+                            <span class="channel-icon"><i class="fas fa-envelope"></i></span>
+                            <div class="channel-text">
+                                <span>Email Address</span>
+                                <a href="mailto:dhanishladwani@gmail.com">dhanishladwani@gmail.com</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="channel-icon"><i class="fab fa-github"></i></span>
+                            <div class="channel-text">
+                                <span>GitHub</span>
+                                <a href="https://github.com/dhanish0711" target="_blank">github.com/dhanish0711</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Interactive Accordion FAQ Widget -->
+                <div class="card faq-card">
+                    <div class="card-header">
+                        <div class="card-title-wrapper">
+                            <i class="fas fa-circle-question card-icon contact-accent"></i>
+                            <h3>Workspace FAQ</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-accordion">
+                        <!-- FAQ Item 1 -->
+                        <div class="faq-item">
+                            <button class="faq-trigger">
+                                <span>Is my note data saved on a server?</span>
+                                <i class="fas fa-chevron-down faq-arrow"></i>
+                            </button>
+                            <div class="faq-panel">
+                                <p>No, your notes are saved directly in your browser's local storage (LocalStorage API). Clearing browser caches may remove notes.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="faq-item">
+                            <button class="faq-trigger">
+                                <span>How do the product filters work?</span>
+                                <i class="fas fa-chevron-down faq-arrow"></i>
+                            </button>
+                            <div class="faq-panel">
+                                <p>Filters run instantly inside the client browser. JavaScript captures selector updates, compares criteria (price & tags), and updates the DOM grid.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Panel: Contact Form validation -->
+            <section class="card contact-form-card">
+                <div class="card-header">
+                    <div class="card-title-wrapper">
+                        <i class="fas fa-envelope-open-text card-icon contact-accent"></i>
+                        <h3>Send a Message</h3>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form" novalidate>
+                    <!-- Name Input -->
+                    <div class="form-group">
+                        <label for="contactName">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="contactName" placeholder="Enter your full name">
+                        </div>
+                        <span class="error-msg" id="contactNameError">Name is required.</span>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="contactEmail" placeholder="example@domain.com">
+                        </div>
+                        <span class="error-msg" id="contactEmailError">Please enter a valid email address.</span>
+                    </div>
+
+                    <!-- Message Body -->
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-comment-dots input-icon text-area-icon"></i>
+                            <textarea id="contactMessage" rows="5" placeholder="Write your message..."></textarea>
+                        </div>
+                        <span class="error-msg" id="contactMessageError">Message is required.</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Submit Message <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+
+                <!-- Success Toast/Banner -->
+                <div id="formSuccessMessage" class="success-banner">
+                    <div class="success-icon"><i class="fas fa-circle-check"></i></div>
+                    <div class="success-text">
+                        <h4>Message Sent Successfully!</h4>
+                        <p>Thank you. Your message passed all required and format validation checks.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; 2026 Dhanish. All rights reserved. | Web Development Internship Task 4</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

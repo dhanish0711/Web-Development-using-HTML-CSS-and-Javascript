@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dhanish - Product Catalog. Explore premium developer gear with dynamic filters, categories, price sliders, and ratings sorting.">
+    <title>Dhanish.dev | Gear Catalog</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="portfolio-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Dhanish<span>.dev</span></a>
+            <button class="mobile-nav-toggle" aria-label="Toggle Navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">About</a>
+                <a href="notes.html" class="nav-link">Note-Taking App</a>
+                <a href="products.html" class="nav-link active">Product Catalog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="task-selector-wrapper">
+                    <select class="task-select" onchange="window.location.href=this.value">
+                        <option value="" disabled>Change Task</option>
+                        <option value="../task1/index.html">Task 1: Basics</option>
+                        <option value="../task2/index.html">Task 2: Intermediate</option>
+                        <option value="../task3/index.html">Task 3: Advanced</option>
+                        <option value="products.html" selected>Task 4: Full Project</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Product Catalog Hub Content -->
+    <main class="container page-content">
+        <!-- Page Header -->
+        <div class="page-title-section">
+            <span class="badge catalog-accent">DOM Manipulation</span>
+            <h1>Developer Setup Gear</h1>
+            <p>Upgrade your workstation. Filter by workspace category or price range, and sort by rating or pricing metrics.</p>
+        </div>
+
+        <div class="catalog-layout">
+            <!-- Sidebar: Filters & Sorters -->
+            <aside class="card filters-card">
+                <div class="card-header">
+                    <div class="card-title-wrapper">
+                        <i class="fas fa-filter card-icon catalog-accent"></i>
+                        <h3>Filters & Sort</h3>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <!-- Search Input -->
+                    <div class="form-group">
+                        <label for="productSearch">Search Gear</label>
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search search-icon-left"></i>
+                            <input type="text" id="productSearch" placeholder="Type name...">
+                        </div>
+                    </div>
+
+                    <!-- Category Filters -->
+                    <div class="form-group">
+                        <label>Category</label>
+                        <div class="category-radio-list">
+                            <label class="radio-label">
+                                <input type="radio" name="category" value="All" checked>
+                                <span class="custom-radio"></span>
+                                <span>All Products</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="category" value="Keyboards">
+                                <span class="custom-radio"></span>
+                                <span>Keyboards</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="category" value="Audio">
+                                <span class="custom-radio"></span>
+                                <span>Audio / Sound</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="category" value="Accessories">
+                                <span class="custom-radio"></span>
+                                <span>Desk Accessories</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="category" value="Lighting">
+                                <span class="custom-radio"></span>
+                                <span>Workspace Lighting</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="form-group">
+                        <div class="price-slider-header">
+                            <label for="priceRange">Max Price</label>
+                            <span class="price-val" id="priceVal">$250</span>
+                        </div>
+                        <input type="range" id="priceRange" min="20" max="300" step="10" value="300" class="slider-input">
+                        <div class="price-slider-labels">
+                            <span>$20</span>
+                            <span>$300</span>
+                        </div>
+                    </div>
+
+                    <!-- Sorting Options -->
+                    <div class="form-group">
+                        <label for="productSort">Sort By</label>
+                        <select id="productSort">
+                            <option value="featured">Featured Gear</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating-high">Rating: Highest First</option>
+                        </select>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Panel: Product Cards Grid -->
+            <section class="products-display-section">
+                <!-- Products Grid -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Dynamic Product Cards rendered by JS -->
+                </div>
+
+                <!-- Empty State Placeholder -->
+                <div class="empty-products-placeholder" id="emptyProductsPlaceholder" style="display: none;">
+                    <i class="fas fa-box-open empty-icon"></i>
+                    <h4>No Products Match Filters</h4>
+                    <p>Try clearing your search or adjusting your max price slider settings.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; 2026 Dhanish. All rights reserved. | Web Development Internship Task 4</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

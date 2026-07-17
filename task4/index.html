@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dhanish - Full Project Portfolio. Professional showcase featuring static bio, persistent notes app, and product filters catalog.">
+    <title>Dhanish.dev | Personal Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="portfolio-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Dhanish<span>.dev</span></a>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-nav-toggle" aria-label="Toggle Navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Navigation Links -->
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link active">About</a>
+                <a href="notes.html" class="nav-link">Note-Taking App</a>
+                <a href="products.html" class="nav-link">Product Catalog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="task-selector-wrapper">
+                    <select class="task-select" onchange="window.location.href=this.value">
+                        <option value="" disabled>Change Task</option>
+                        <option value="../task1/index.html">Task 1: Basics</option>
+                        <option value="../task2/index.html">Task 2: Intermediate</option>
+                        <option value="../task3/index.html">Task 3: Advanced</option>
+                        <option value="index.html" selected>Task 4: Full Project</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Intro Section -->
+    <section class="hero-section">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="badge">Portfolio & Project Hub</span>
+                <h1>Hi, I'm Dhanish</h1>
+                <h2>Frontend Web Developer</h2>
+                <p>
+                    I craft interactive, high-performance, and responsive web applications. This multi-page website 
+                    represents my full internship project implementation, showcasing core concepts and dynamic widgets.
+                </p>
+                <div class="hero-buttons">
+                    <a href="notes.html" class="btn btn-primary">Try Note-Taking App</a>
+                    <a href="products.html" class="btn btn-secondary">View Product Catalog</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Reusing the custom illustration generated in Task 1 -->
+                <div class="avatar-glow-wrapper">
+                    <img src="../task1/assets/developer_avatar.png" alt="Developer Illustration" class="avatar-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me / Skills Grid -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">My Profile</span>
+                <h2>About Me & Technical Skills</h2>
+                <p class="subtitle">A detailed look at my skills and the projects built during this internship.</p>
+            </div>
+
+            <div class="about-grid">
+                <!-- Profile Summary Card -->
+                <div class="card profile-card">
+                    <div class="card-icon"><i class="fas fa-terminal"></i></div>
+                    <h3>Who I Am</h3>
+                    <p>
+                        I am an aspiring web developer who loves building user interfaces. Through this internship, 
+                        I have advanced my skills from basic HTML document layout structures to designing 
+                        complex state-managed widgets and APIs.
+                    </p>
+                    <div class="divider"></div>
+                    <ul class="profile-details">
+                        <li><strong>Current Role:</strong> Web Development Intern</li>
+                        <li><strong>Specialty:</strong> HTML5, CSS3 Grid/Flexbox, JavaScript ES6+</li>
+                        <li><strong>Focus Areas:</strong> Responsive Design, DOM Manipulation, LocalStorage API</li>
+                    </ul>
+                </div>
+
+                <!-- Skills & Bars Card -->
+                <div class="card skills-card">
+                    <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                    <h3>Core Competencies</h3>
+                    
+                    <!-- Skill item -->
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-info">
+                            <span>Semantic Markup & HTML5</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 90%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill item -->
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-info">
+                            <span>Responsive layouts (Grid/Flexbox/Queries)</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 95%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill item -->
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-info">
+                            <span>DOM Manipulation & Event Handling</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 85%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill item -->
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-info">
+                            <span>Data Persistence (LocalStorage)</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Suite Highlights -->
+    <section class="highlights-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">Featured Deliverables</span>
+                <h2>Task 4 Interactive Deliverables</h2>
+                <p class="subtitle">Quick navigation to the core features built for this task.</p>
+            </div>
+
+            <div class="highlights-grid">
+                <!-- Highlight 1: Notes App -->
+                <div class="card highlight-card">
+                    <div class="highlight-header">
+                        <i class="fas fa-note-sticky highlight-icon notes-accent"></i>
+                        <h3>Note-Taking App</h3>
+                    </div>
+                    <p>
+                        A local workspace manager designed to let users write, delete, search, and categorize notes. 
+                        Data is persistent using local storage, keeping notes intact even after closing the browser.
+                    </p>
+                    <a href="notes.html" class="highlight-link">Launch App <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Highlight 2: Product Catalog -->
+                <div class="card highlight-card">
+                    <div class="highlight-header">
+                        <i class="fas fa-cubes highlight-icon catalog-accent"></i>
+                        <h3>Product Catalog</h3>
+                    </div>
+                    <p>
+                        An interactive product directory allowing users to sort mock setups by price or rating 
+                        and filter products dynamically by category or price range using interactive sliders.
+                    </p>
+                    <a href="products.html" class="highlight-link">Launch Catalog <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; 2026 Dhanish. All rights reserved. | Web Development Internship Task 4</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

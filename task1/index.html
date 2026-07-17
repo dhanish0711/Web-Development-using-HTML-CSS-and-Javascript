@@ -11,6 +11,42 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
+    <style>
+        .task-selector-wrapper {
+            margin-left: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        .task-select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #f3f4f6;
+            padding: 0.45rem 1.2rem;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .task-select:hover {
+            border-color: rgba(6, 182, 212, 0.35);
+            background: rgba(6, 182, 212, 0.08);
+            color: #ffffff;
+        }
+        .task-select option {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        @media (max-width: 768px) {
+            .task-selector-wrapper {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
@@ -20,7 +56,15 @@
             <nav class="nav-links">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
-                <a href="https://github.com/dhanish0711" target="_blank" class="nav-social-link">GitHub Profile</a>
+                <div class="task-selector-wrapper">
+                    <select class="task-select" onchange="window.location.href=this.value">
+                        <option value="" disabled>Change Task</option>
+                        <option value="index.html" selected>Task 1: Basics</option>
+                        <option value="../task2/index.html">Task 2: Intermediate</option>
+                        <option value="../task3/index.html">Task 3: Advanced</option>
+                        <option value="../task4/index.html">Task 4: Full Project</option>
+                    </select>
+                </div>
             </nav>
         </div>
     </header>
