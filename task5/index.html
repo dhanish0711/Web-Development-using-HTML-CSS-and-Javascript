@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TechGear.co - Premium Developer Setup Store. Capstone e-commerce web application with persistent cart, validated checkout, and workspace widgets.">
+    <title>TechGear.co | Premium Workspace Setup Store</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="store-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">Tech<span>Gear.co</span></a>
+            
+            <nav class="nav-links">
+                <a href="#shop-section" class="nav-link">Shop Products</a>
+                <a href="#reviews-section" class="nav-link">Reviews</a>
+                <!-- Cart Icon Button -->
+                <button class="cart-trigger-btn" id="cartTrigger" aria-label="Open Shopping Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count-badge" id="cartCountBadge">0</span>
+                </button>
+                <!-- Task Switcher Dropdown -->
+                <div class="task-selector-wrapper">
+                    <select class="task-select" onchange="window.location.href=this.value">
+                        <option value="" disabled>Change Task</option>
+                        <option value="../task1/index.html">Task 1: Basics</option>
+                        <option value="../task2/index.html">Task 2: Intermediate</option>
+                        <option value="../task3/index.html">Task 3: Advanced</option>
+                        <option value="../task4/index.html">Task 4: Full Project</option>
+                        <option value="index.html" selected>Task 5: Capstone</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section class="hero-showcase">
+        <div class="container hero-container">
+            <div class="hero-text">
+                <span class="badge">Capstone Project</span>
+                <h1>Upgrade Your Workspace Aesthetic</h1>
+                <p>Minimalist setups designed for developers and creators. High-performance mechanical gear, acoustics, and ambient workspace light fixtures to optimize your daily focus.</p>
+                <a href="#shop-section" class="btn btn-primary">Browse Collection <i class="fas fa-arrow-down"></i></a>
+            </div>
+            <div class="hero-visual">
+                <!-- Reusing generated illustration with lazy loading -->
+                <div class="visual-glow-wrapper">
+                    <img src="../task1/assets/developer_avatar.png" alt="Workspace developer coding illustration" class="hero-illustration" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Shop Area -->
+    <main class="container store-layout" id="shop-section">
+        <!-- Sidebar Filters -->
+        <aside class="card filters-sidebar">
+            <div class="card-header">
+                <div class="card-title-wrapper">
+                    <i class="fas fa-sliders card-icon"></i>
+                    <h3>Refine Catalog</h3>
+                </div>
+            </div>
+            
+            <div class="filter-controls">
+                <!-- Search Box -->
+                <div class="form-group">
+                    <label for="storeSearch">Search Gear</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-search input-search-icon"></i>
+                        <input type="text" id="storeSearch" placeholder="Mechanical keyboard, mic...">
+                    </div>
+                </div>
+
+                <!-- Category Radios -->
+                <div class="form-group">
+                    <label>Categories</label>
+                    <div class="categories-list">
+                        <label class="radio-option">
+                            <input type="radio" name="storeCategory" value="All" checked>
+                            <span class="custom-radio"></span>
+                            <span>All Gear</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="storeCategory" value="Keyboards">
+                            <span class="custom-radio"></span>
+                            <span>Keyboards</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="storeCategory" value="Audio">
+                            <span class="custom-radio"></span>
+                            <span>Acoustics & Audio</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="storeCategory" value="Accessories">
+                            <span class="custom-radio"></span>
+                            <span>Setup Accessories</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="storeCategory" value="Lighting">
+                            <span class="custom-radio"></span>
+                            <span>Smart Lighting</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Price Slider Filter -->
+                <div class="form-group">
+                    <div class="slider-val-header">
+                        <label for="storePriceRange">Max Price</label>
+                        <span class="price-val-label" id="storePriceValLabel">$250</span>
+                    </div>
+                    <input type="range" id="storePriceRange" min="20" max="300" step="10" value="300" class="slider-range-input">
+                    <div class="slider-limits">
+                        <span>$20</span>
+                        <span>$300</span>
+                    </div>
+                </div>
+
+                <!-- Sorting Select -->
+                <div class="form-group">
+                    <label for="storeSort">Sort Listings</label>
+                    <select id="storeSort">
+                        <option value="featured">Featured Gear</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating-high">Rating: Highest First</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Product Cards Catalog -->
+        <section class="catalog-display">
+            <!-- Product Grid -->
+            <div class="catalog-grid" id="catalogGrid">
+                <!-- Javascript renders product cards here -->
+            </div>
+
+            <!-- Empty Grid Placeholder -->
+            <div class="empty-catalog-box" id="emptyCatalogBox" style="display: none;">
+                <i class="fas fa-boxes-packing empty-box-icon"></i>
+                <h4>No Setup Products Match Filters</h4>
+                <p>Try resetting the category filter selection or raising the maximum price boundary slider.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Slide-out Shopping Cart Sidebar Panel -->
+    <div class="cart-backdrop-overlay" id="cartBackdrop"></div>
+    <aside class="cart-sidebar-panel" id="cartPanel">
+        <div class="cart-panel-header">
+            <h3>Shopping Bag (<span id="cartHeaderCount">0</span>)</h3>
+            <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close Shopping Cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Scrollable items lists -->
+        <div class="cart-items-container" id="cartItemsList">
+            <!-- Javascript renders cart items here -->
+        </div>
+
+        <!-- Empty Cart Panel Placeholder -->
+        <div class="cart-empty-panel" id="cartEmptyPanel">
+            <i class="fas fa-shopping-bag empty-bag-icon"></i>
+            <h4>Your Shopping Bag is Empty</h4>
+            <p>Add developer accessories from the shop collection to build your dream desk layout.</p>
+        </div>
+
+        <!-- Cart pricing summaries -->
+        <div class="cart-panel-footer" id="cartSummaryFooter" style="display: none;">
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <span id="subtotalVal">$0.00</span>
+            </div>
+            <div class="summary-line">
+                <span>Shipping Fee</span>
+                <span id="shippingVal">$0.00</span>
+            </div>
+            <div class="summary-line">
+                <span>Estimated Tax (5%)</span>
+                <span id="taxVal">$0.00</span>
+            </div>
+            <div class="summary-line total-line">
+                <span>Total Amount</span>
+                <span id="totalAmountVal">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-block checkout-btn" id="checkoutBtn">
+                Proceed to Checkout <i class="fas fa-credit-card"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal Overlay Form -->
+    <div class="modal-backdrop-overlay" id="checkoutModal">
+        <div class="modal-card">
+            <div class="modal-card-header">
+                <h3>Workspace Checkout</h3>
+                <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Checkout modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="checkoutForm" class="checkout-form" novalidate>
+                <!-- Form grid areas -->
+                <div class="form-grid">
+                    <!-- Shipping Address section -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-truck-ramp-box section-icon"></i> Shipping Information</h4>
+                        <div class="form-group">
+                            <label for="shipName">Full Name</label>
+                            <input type="text" id="shipName" placeholder="Enter name...">
+                            <span class="error-msg">Full Name is required.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipEmail">Email Address</label>
+                            <input type="email" id="shipEmail" placeholder="example@domain.com">
+                            <span class="error-msg">A valid email address is required.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipAddress">Delivery Address</label>
+                            <input type="text" id="shipAddress" placeholder="123 Desk Setup Lane...">
+                            <span class="error-msg">Delivery Address is required.</span>
+                        </div>
+                    </div>
+
+                    <!-- Payment details section -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-credit-card section-icon"></i> Payment Details</h4>
+                        <div class="form-group">
+                            <label for="payCard">Card Number</label>
+                            <input type="text" id="payCard" placeholder="4111 2222 3333 4444" maxlength="19">
+                            <span class="error-msg">A valid 16-digit card number is required.</span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="payExpiry">Expiry Date</label>
+                                <input type="text" id="payExpiry" placeholder="MM/YY" maxlength="5">
+                                <span class="error-msg">Expiry date is required.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="payCvv">CVV Code</label>
+                                <input type="password" id="payCvv" placeholder="123" maxlength="3">
+                                <span class="error-msg">CVV (3 digits) is required.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="charge-summary">
+                        <span>Total Due:</span>
+                        <strong id="modalTotalVal">$0.00</strong>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Complete Order <i class="fas fa-circle-check"></i></button>
+                </div>
+            </form>
+
+            <!-- Order Success Panel -->
+            <div id="orderSuccessPanel" class="success-modal-panel" style="display: none;">
+                <i class="fas fa-circle-check success-icon"></i>
+                <h3>Order Placed Successfully!</h3>
+                <p>Thank you for shopping with TechGear.co. Your order has passed validation checks and is being compiled.</p>
+                <button class="btn btn-secondary" id="successDismissBtn">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews-section" id="reviews-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">Customer Voice</span>
+                <h2>Setup Owner Reviews</h2>
+                <p class="subtitle">See how developers around the world are styling their desks with our products.</p>
+            </div>
+
+            <div class="reviews-layout">
+                <!-- Review Input Form Card -->
+                <aside class="card review-composer-card">
+                    <h4>Submit a Review</h4>
+                    <form id="reviewForm" class="review-form" novalidate>
+                        <div class="form-group">
+                            <label for="reviewAuthor">Your Name</label>
+                            <input type="text" id="reviewAuthor" placeholder="Developer name..." required>
+                            <span class="error-msg">Name is required.</span>
+                        </div>
+                        
+                        <!-- Star Selection wrapper -->
+                        <div class="form-group">
+                            <label>Star Rating</label>
+                            <div class="rating-select" id="ratingSelect">
+                                <button type="button" class="star-select-btn active" data-rating="5"><i class="fas fa-star"></i></button>
+                                <button type="button" class="star-select-btn" data-rating="4"><i class="fas fa-star"></i></button>
+                                <button type="button" class="star-select-btn" data-rating="3"><i class="fas fa-star"></i></button>
+                                <button type="button" class="star-select-btn" data-rating="2"><i class="fas fa-star"></i></button>
+                                <button type="button" class="star-select-btn" data-rating="1"><i class="fas fa-star"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reviewText">Review Details</label>
+                            <textarea id="reviewText" rows="4" placeholder="Write feedback details..." required></textarea>
+                            <span class="error-msg">Feedback details are required.</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Submit Feedback</button>
+                    </form>
+                </aside>
+
+                <!-- Reviews Grid Listings -->
+                <div class="reviews-list-wrapper">
+                    <!-- Average review header -->
+                    <div class="reviews-average-header">
+                        <div class="average-num" id="averageScoreVal">4.8</div>
+                        <div class="average-text">
+                            <div class="average-stars" id="averageStarsVal">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-stroke"></i>
+                            </div>
+                            <span id="totalReviewsCount">Based on 2 reviews</span>
+                        </div>
+                    </div>
+
+                    <!-- Reviews List Output -->
+                    <div class="reviews-list-grid" id="reviewsListGrid">
+                        <!-- Dynamic review items rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; 2026 TechGear.co. All rights reserved. | Web Development Internship Capstone Project</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
